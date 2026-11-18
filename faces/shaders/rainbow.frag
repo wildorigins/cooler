@@ -15,18 +15,25 @@ layout(std140, binding = 0) uniform buf {
 const float blur = 28.57;
 const float tau = 6.2831853;
 
+// No arrays: the older GLSL that Qt also builds for OpenGL rejects constant
+// arrays, and NVIDIA's driver uses that version.
 vec3 rainbow(float f)
 {
-    const vec3 stops[6] = vec3[6](
-        vec3(255.0, 61.0, 110.0) / 255.0,
-        vec3(255.0, 176.0, 46.0) / 255.0,
-        vec3(77.0, 255.0, 154.0) / 255.0,
-        vec3(46.0, 197.0, 255.0) / 255.0,
-        vec3(163.0, 91.0, 255.0) / 255.0,
-        vec3(255.0, 61.0, 110.0) / 255.0);
+    const vec3 pink = vec3(255.0, 61.0, 110.0) / 255.0;
+    const vec3 amber = vec3(255.0, 176.0, 46.0) / 255.0;
+    const vec3 green = vec3(77.0, 255.0, 154.0) / 255.0;
+    const vec3 blue = vec3(46.0, 197.0, 255.0) / 255.0;
+    const vec3 violet = vec3(163.0, 91.0, 255.0) / 255.0;
     float at = fract(f) * 5.0;
-    int i = int(min(floor(at), 4.0));
-    return mix(stops[i], stops[i + 1], at - float(i));
+    if (at < 1.0)
+        return mix(pink, amber, at);
+    if (at < 2.0)
+        return mix(amber, green, at - 1.0);
+    if (at < 3.0)
+        return mix(green, blue, at - 2.0);
+    if (at < 4.0)
+        return mix(blue, violet, at - 3.0);
+    return mix(violet, pink, min(at - 4.0, 1.0));
 }
 
 float erf(float x)

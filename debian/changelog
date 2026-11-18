@@ -1,3 +1,12 @@
+wildos-cooler (0.1.1) trixie; urgency=medium
+
+  * When Wild OS shuts down or restarts, Cooler finishes the picture it is
+    sending to the cooler's screen before it lets go, so the cooler is not
+    left half way through one.
+  * The RGB ring face shows on PCs with an NVIDIA graphics card.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 18 Nov 2026 17:30:00 +0000
+
 wildos-cooler (0.1.0) trixie; urgency=medium
 
   * Initial release.

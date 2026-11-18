@@ -150,7 +150,34 @@ def main():
 
     process, cooler = start("kraken", state)
     check("the curve is still there after a restart", "pump" in json.loads(cooler.Describe()["curves"]))
-    stop(process)
+    events = state + "/fake/events"
+    for attempt in range(20):
+        if os.path.exists(events):
+            os.unlink(events)
+        sock = socket.socket(fileno=cooler.OpenFrames().take())
+        sock.setblocking(False)
+        frame = bytes(320 * 320 * 4)
+        until = time.time() + 0.2 + attempt * 0.013
+        while time.time() < until:
+            try:
+                sock.send(frame)
+            except BlockingIOError:
+                time.sleep(0.002)
+        stop(process)
+        sock.close()
+        with open(events, encoding="utf-8") as handle:
+            seq = handle.read().splitlines()
+        clean = (
+            seq[-2:] == ["liquid", "closed"]
+            and seq.count("frame") == seq.count("frame done")
+            and all(seq[i + 1] == "frame done" for i, e in enumerate(seq) if e == "frame")
+        )
+        if not clean:
+            break
+        process, cooler = start("kraken", state)
+    check("stopped mid-stream, the last frame finishes, then the liquid screen, then nothing", clean)
+    if clean:
+        stop(process)
     raise SystemExit(1 if check.failed else 0)
 
 

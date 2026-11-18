@@ -61,8 +61,14 @@ class FakeKraken:
         self.liquid_screen = True
         self.last_frame = None
 
+    def _event(self, what):
+        # What reached the pretend cooler, in order, for the test of a clean stop.
+        if CONTROL is not None:
+            with open(os.path.join(CONTROL, "events"), "a", encoding="utf-8") as handle:
+                handle.write(what + "\n")
+
     def close(self):
-        pass
+        self._event("closed")
 
     def readings(self):
         liquid = 34.0
@@ -106,6 +112,7 @@ class FakeKraken:
         self.rotation = degrees
 
     def show_liquid(self):
+        self._event("liquid")
         self.liquid_screen = True
 
     def start_frames(self):
@@ -114,8 +121,10 @@ class FakeKraken:
     def send_frame(self, pixels):
         if len(pixels) != self.size * self.size * 4:
             raise kraken.CoolerError("wrong frame size")
+        self._event("frame")
         # About as long as the real cooler takes.
         time.sleep(0.075)
+        self._event("frame done")
         self.frames += 1
         self.last_frame = pixels
         self.liquid_screen = False

@@ -341,9 +341,22 @@ class Service(dbus.service.Object):
         self.Changed()
 
     def shutdown(self):
-        if self._frames is not None:
-            self._stop_frames()
-            self.frames_ended()
+        streaming = self._frames is not None
+        self._stop_frames()
+        # Nothing may reach the cooler after this: a process that ends in the
+        # middle of a picture transfer leaves the cooler waiting for the rest,
+        # and it keeps waiting through a restart, so the next system (Windows
+        # included) cannot find it until the power is cut.
+        with self._lock:
+            if self._cooler is None:
+                return
+            if streaming:
+                try:
+                    self._cooler.show_liquid()
+                except Exception:
+                    log.exception("going back to the liquid screen")
+            self._cooler.close()
+            self._cooler = None
 
     def _stop_frames(self):
         if self._frames is not None:
@@ -388,10 +401,12 @@ class _FramePump:
         self._newest = None
         self._wake = threading.Condition()
         self._running = True
+        self._sender = None
 
     def start(self):
         threading.Thread(target=self._read, name="frames-in", daemon=True).start()
-        threading.Thread(target=self._send, name="frames-out", daemon=True).start()
+        self._sender = threading.Thread(target=self._send, name="frames-out", daemon=True)
+        self._sender.start()
 
     def stop(self):
         with self._wake:
@@ -402,6 +417,11 @@ class _FramePump:
         except OSError:
             pass
         self._sock.close()
+        # A frame already on its way finishes first. Whatever comes next
+        # (the liquid screen, a new stream, leaving) must not start while
+        # the cooler is half way through taking a picture.
+        if self._sender is not None:
+            self._sender.join(5)
 
     def _read(self):
         frame = bytearray(self._size)

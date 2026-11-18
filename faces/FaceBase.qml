@@ -26,11 +26,31 @@ Item {
 
     readonly property bool exampleOnly: readings === null || readings === undefined
 
+    // Whose temperature leads, from the reading "show": the CPU, the GPU, or
+    // both taking turns every five seconds. With no GPU reading it stays on
+    // the CPU. A face about the CPU alone (its cores, its limit) or about
+    // both at once turns this off.
+    property bool followsChoice: true
+    readonly property string choice: exampleOnly ? "cpu" : (readings["show"] ?? "cpu")
+    readonly property bool gpuKnown: !exampleOnly && typeof readings["gpuTemp"] === "number" && readings["gpuTemp"] >= 0
+    readonly property bool onGpu: followsChoice && gpuKnown
+                                  && (choice === "gpu" || (choice === "both" && Math.floor(time / 5) % 2 === 1))
+    readonly property string leadName: onGpu ? qsTr("GPU") : qsTr("CPU")
+    readonly property string otherName: onGpu ? qsTr("CPU") : qsTr("GPU")
+    // With the GPU leading, a face asking for the CPU's readings is given
+    // the GPU's, and the other way round. There is no GPU load or highest
+    // of the day, so those are left off.
+    readonly property var swapped: ({
+        cpuTemp: "gpuTemp", gpuTemp: "cpuTemp",
+        cpuHistory: "gpuHistory", gpuHistory: "cpuHistory",
+        cpuHighest: "gpuHighest", cpuLoad: "gpuLoad"
+    })
+
     // A reading of any kind, or undefined when it is not known.
     function reading(name, example) {
         if (face.exampleOnly)
             return example
-        const v = face.readings[name]
+        const v = face.readings[face.onGpu && swapped[name] !== undefined ? swapped[name] : name]
         return v === null ? undefined : v
     }
 

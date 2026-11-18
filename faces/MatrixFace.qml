@@ -137,12 +137,12 @@ FaceBase {
 
     FaceText {
         baseY: 214
-        size: 30 * face.fit
-        spacing: 8
+        size: 38 * face.fit
+        spacing: 6
         font.family: face.mono
         font.weight: face.heavy
         color: "#3dff7a"
-        text: qsTr("CPU")
+        text: face.leadName
     }
 
     Item {
@@ -189,20 +189,20 @@ FaceBase {
     }
 
     FaceText {
-        baseY: 458
-        size: 28 * face.fit
-        spacing: 2
+        baseY: 462
+        size: 36 * face.fit
+        spacing: 1
         font.family: face.mono
-        font.weight: face.plain
+        font.weight: face.heavy
         color: "#3dff7a"
         text: face.joined([face.has(face.liquidTemp) ? qsTr("liq %1").arg(FaceMath.digits(face.liquidTemp)) : "",
-                           face.has(face.gpuTemp) ? qsTr("gpu %1").arg(FaceMath.digits(face.gpuTemp)) : ""], qsTr(" / "))
+                           face.has(face.gpuTemp) ? qsTr("%1 %2").arg(face.otherName.toLowerCase()).arg(FaceMath.digits(face.gpuTemp)) : ""], qsTr(" / "))
     }
 
     Mark {
         visible: face.showMark
         x: 300
-        y: 512
+        y: 518
         size: 40
         colour: "#3dff7a"
     }

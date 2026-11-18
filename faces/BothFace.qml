@@ -5,6 +5,8 @@ import "FaceMath.js" as FaceMath
 FaceBase {
     id: face
 
+    followsChoice: false
+
     readonly property var cpuHistory: list("cpuHistory", [49, 50, 50, 52, 51, 53, 56, 60, 63, 62, 58, 55, 54, 52,
                                                               51, 52, 55, 57, 56, 54, 53, 54, 56, 58, 57, 55, 54, 54])
     readonly property var gpuHistory: list("gpuHistory", [58, 58, 59, 59, 60, 61, 61, 62, 64, 66, 67, 66, 65, 63,
@@ -74,32 +76,32 @@ FaceBase {
     }
 
     FaceText {
-        baseY: 108
-        size: 24
-        spacing: 5
-        font.weight: 550
+        baseY: 112
+        size: 32
+        spacing: 4
+        font.weight: 600
         color: face.ink
-        opacity: 0.6
+        opacity: 0.85
         text: qsTr("LAST MINUTE")
     }
 
     Rectangle {
-        x: 167
-        y: 187
-        width: 18
-        height: 18
-        radius: 9
+        x: 160
+        y: 182
+        width: 22
+        height: 22
+        radius: 11
         color: face.cpuColour
     }
 
     FaceText {
-        cx: 196
+        cx: 192
         centred: false
         baseY: 208
-        size: 26
-        font.weight: 550
+        size: 34
+        font.weight: 600
         color: face.ink
-        opacity: 0.7
+        opacity: 0.9
         text: qsTr("CPU")
     }
 
@@ -114,22 +116,22 @@ FaceBase {
     }
 
     Rectangle {
-        x: 377
-        y: 187
-        width: 18
-        height: 18
-        radius: 9
+        x: 370
+        y: 182
+        width: 22
+        height: 22
+        radius: 11
         color: face.gpuColour
     }
 
     FaceText {
-        cx: 406
+        cx: 402
         centred: false
         baseY: 208
-        size: 26
-        font.weight: 550
+        size: 34
+        font.weight: 600
         color: face.ink
-        opacity: 0.7
+        opacity: 0.9
         text: qsTr("GPU")
     }
 

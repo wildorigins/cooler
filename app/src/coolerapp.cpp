@@ -35,6 +35,8 @@ const QStringList faces{
     QStringLiteral("cores"), QStringLiteral("warp"), QStringLiteral("tunnel"), QStringLiteral("reactor"),
     QStringLiteral("hive"), QStringLiteral("matrix"), QStringLiteral("neon"), QStringLiteral("rgb-ring"),
 };
+const QStringList temperatures{QStringLiteral("cpu"), QStringLiteral("gpu"), QStringLiteral("both")};
+
 const QStringList modes{
     QStringLiteral("quiet"), QStringLiteral("balanced"), QStringLiteral("performance"), QStringLiteral("custom"),
 };
@@ -203,6 +205,10 @@ void CoolerApp::load()
     }
     m_showMark = screen.readEntry(Settings::showMark, m_backend->showMark());
     m_themeColours = screen.readEntry(Settings::themeColours, m_backend->themeColours());
+    m_temperature = screen.readEntry(Settings::temperature, QString::fromLatin1(Settings::defaultTemperature));
+    if (!temperatures.contains(m_temperature)) {
+        m_temperature = QString::fromLatin1(Settings::defaultTemperature);
+    }
     m_dimWhenIdle = screen.readEntry(Settings::dimWhenIdle, m_backend->dimWhenIdle());
     m_warnLiquidAbove = screen.readEntry(Settings::warnLiquidAbove, m_backend->warnLiquidAbove());
     m_warnCpuLimitSeconds = screen.readEntry(Settings::warnCpuLimitSeconds, m_backend->warnCpuLimitSeconds());
@@ -228,6 +234,7 @@ void CoolerApp::load()
     Q_EMIT rotationChanged();
     Q_EMIT showMarkChanged();
     Q_EMIT themeColoursChanged();
+    Q_EMIT temperatureChanged();
     Q_EMIT dimWhenIdleChanged();
     Q_EMIT warningChanged();
     Q_EMIT modeChanged();
@@ -261,6 +268,7 @@ QVariantMap CoolerApp::readings() const
         {QStringLiteral("cpuLoad"), m_readings.cpuLoad},
         {QStringLiteral("coreLoads"), list(m_readings.coreLoads)},
         {QStringLiteral("now"), QDateTime::currentDateTime()},
+        {QStringLiteral("show"), m_temperature},
     };
     if (m_readings.cpuTemperature >= 0) {
         readings.insert(QStringLiteral("cpuTemp"), m_readings.cpuTemperature);
@@ -335,6 +343,18 @@ void CoolerApp::setThemeColours(bool use)
     store(screenGroup, Settings::themeColours, use);
     m_backend->setThemeColours(use);
     Q_EMIT themeColoursChanged();
+}
+
+void CoolerApp::setTemperature(const QString &temperature)
+{
+    if (temperature == m_temperature || !temperatures.contains(temperature)) {
+        return;
+    }
+    m_temperature = temperature;
+    store(screenGroup, Settings::temperature, temperature);
+    Q_EMIT temperatureChanged();
+    // The previews draw from the readings, which carry the choice.
+    Q_EMIT readingsChanged();
 }
 
 void CoolerApp::setDimWhenIdle(bool dim)

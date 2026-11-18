@@ -6,6 +6,7 @@ FaceBase {
     id: face
 
     readonly property real cpuTemp: number("cpuTemp", 54)
+    readonly property real gpuTemp: number("gpuTemp", 61)
     readonly property real cpuLoad: number("cpuLoad", 23)
 
     // A ring of equal arcs with a soft wider copy under each, the board's
@@ -106,35 +107,37 @@ FaceBase {
     }
 
     FaceText {
-        baseY: 250
-        size: 24
-        spacing: 7
+        baseY: 240
+        size: 32
+        spacing: 5
         font.weight: 600
         color: "#2ec5ff"
-        text: qsTr("CPU")
+        text: face.leadName
     }
 
     Reading {
-        baseY: 368
-        size: 138
+        baseY: 360
+        size: 134
         value: FaceMath.digits(face.cpuTemp)
         fitWidth: 320
     }
 
     FaceText {
-        baseY: 414
-        size: 21
-        spacing: 3
-        font.weight: 550
+        baseY: 410
+        size: 32
+        spacing: 2
+        font.weight: 600
         color: "#bfe9ff"
-        visible: face.has(face.cpuLoad)
-        text: qsTr("LOAD %1%").arg(FaceMath.digits(face.cpuLoad))
+        // There is no GPU load, so with the GPU leading the CPU's
+        // temperature takes this line.
+        text: face.has(face.cpuLoad) ? qsTr("LOAD %1%").arg(FaceMath.digits(face.cpuLoad))
+            : face.onGpu && face.has(face.gpuTemp) ? qsTr("%1 %2°").arg(face.otherName).arg(FaceMath.digits(face.gpuTemp)) : ""
     }
 
     Mark {
         visible: face.showMark
         x: 308
-        y: 446
+        y: 438
         size: 24
         colour: "#2ec5ff"
     }

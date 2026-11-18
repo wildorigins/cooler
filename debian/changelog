@@ -1,3 +1,12 @@
+wildos-cooler (0.1.2) trixie; urgency=medium
+
+  * Choose whose temperature the cooler's screen shows: the CPU, the GPU,
+    or both taking turns every five seconds (Screen, Temperature).
+  * The smaller writing on every face is larger, so it can be read on the
+    cooler's screen.
+
+ -- Wild OS Developers <dev@wildos.io>  Wed, 18 Nov 2026 18:30:00 +0000
+
 wildos-cooler (0.1.1) trixie; urgency=medium
 
   * When Wild OS shuts down or restarts, Cooler finishes the picture it is

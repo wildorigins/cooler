@@ -80,33 +80,40 @@ FaceBase {
     }
 
     FaceText {
-        baseY: 236
-        size: 26
-        spacing: 7
+        baseY: 222
+        size: 34
+        spacing: 5
         font.weight: 600
-        text: qsTr("CPU")
+        text: face.leadName
     }
 
     Reading {
-        baseY: 372
-        size: 158
+        baseY: 352
+        size: 146
         value: FaceMath.digits(face.cpuTemp)
         fitWidth: 330
     }
 
     FaceText {
-        baseY: 424
-        size: 22
-        font.weight: 500
-        opacity: 0.78
-        text: face.joined([face.has(face.gpuTemp) ? qsTr("GPU %1°").arg(FaceMath.digits(face.gpuTemp)) : "",
-                           face.has(face.liquidTemp) ? qsTr("LIQ %1°").arg(FaceMath.digits(face.liquidTemp)) : ""], qsTr(" · "))
+        baseY: 402
+        size: 34
+        font.weight: 600
+        opacity: 0.9
+        text: face.has(face.gpuTemp) ? qsTr("%1 %2°").arg(face.otherName).arg(FaceMath.digits(face.gpuTemp)) : ""
+    }
+
+    FaceText {
+        baseY: 442
+        size: 34
+        font.weight: 600
+        opacity: 0.9
+        text: face.has(face.liquidTemp) ? qsTr("LIQ %1°").arg(FaceMath.digits(face.liquidTemp)) : ""
     }
 
     Mark {
         visible: face.showMark
-        x: 306
-        y: 464
-        size: 28
+        x: 308
+        y: 462
+        size: 24
     }
 }

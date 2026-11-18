@@ -27,11 +27,11 @@ FaceBase {
 
     FaceText {
         baseY: 186
-        size: 30
-        spacing: 7
+        size: 38
+        spacing: 6
         font.weight: 600
-        opacity: 0.7
-        text: qsTr("CPU")
+        opacity: 0.85
+        text: face.leadName
     }
 
     Reading {
@@ -47,7 +47,7 @@ FaceBase {
     TextMetrics {
         id: gpuSample
         font: gpu.font
-        text: qsTr("GPU %1°").arg(61)
+        text: qsTr("%1 %2°").arg(face.otherName).arg(61)
     }
 
     TextMetrics {
@@ -60,18 +60,18 @@ FaceBase {
         id: gpu
         visible: face.has(face.gpuTemp)
         centred: !face.lowerPair
-        cx: face.lowerPair ? 248 + gpuSample.advanceWidth / 2 - width : 320
-        baseY: 478
-        size: 30
-        font.weight: 500
-        opacity: 0.8
-        text: qsTr("GPU %1°").arg(FaceMath.digits(face.gpuTemp))
+        cx: face.lowerPair ? 224 + gpuSample.advanceWidth / 2 - width : 320
+        baseY: 482
+        size: 36
+        font.weight: 600
+        opacity: 0.9
+        text: qsTr("%1 %2°").arg(face.otherName).arg(FaceMath.digits(face.gpuTemp))
     }
 
     Rectangle {
         visible: face.lowerPair
         x: 316
-        y: 464
+        y: 466
         width: 8
         height: 8
         radius: 4
@@ -82,18 +82,18 @@ FaceBase {
         id: liquid
         visible: face.has(face.liquidTemp)
         centred: !face.lowerPair
-        cx: face.lowerPair ? 392 - liquidSample.advanceWidth / 2 : 320
-        baseY: 478
-        size: 30
-        font.weight: 500
-        opacity: 0.8
+        cx: face.lowerPair ? 416 - liquidSample.advanceWidth / 2 : 320
+        baseY: 482
+        size: 36
+        font.weight: 600
+        opacity: 0.9
         text: qsTr("LIQ %1°").arg(FaceMath.digits(face.liquidTemp))
     }
 
     Mark {
         visible: face.showMark
         x: 300
-        y: 528
+        y: 532
         size: 40
     }
 }

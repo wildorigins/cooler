@@ -6,6 +6,7 @@ FaceBase {
     id: face
 
     readonly property real cpuTemp: number("cpuTemp", 54)
+    readonly property real gpuTemp: number("gpuTemp", 61)
     readonly property real cpuLoad: number("cpuLoad", 23)
     // 55 ticks, 5 degrees apart, round three quarters of the rim. The board
     // lights the first 20 at 54 degrees: every tick up to the temperature.
@@ -59,11 +60,11 @@ FaceBase {
 
     FaceText {
         baseY: 186
-        size: 30
-        spacing: 7
+        size: 38
+        spacing: 6
         font.weight: 600
         color: "#3dff7a"
-        text: qsTr("CPU")
+        text: face.leadName
     }
 
     Reading {
@@ -94,20 +95,22 @@ FaceBase {
     }
 
     FaceText {
-        baseY: 506
-        size: 26
-        spacing: 3
-        font.weight: 550
-        opacity: 0.75
-        visible: face.has(face.cpuLoad)
-        text: qsTr("LOAD %1%").arg(FaceMath.digits(face.cpuLoad))
+        baseY: 510
+        size: 36
+        spacing: 2
+        font.weight: 600
+        opacity: 0.9
+        // There is no GPU load, so with the GPU leading the CPU's
+        // temperature takes this line.
+        text: face.has(face.cpuLoad) ? qsTr("LOAD %1%").arg(FaceMath.digits(face.cpuLoad))
+            : face.onGpu && face.has(face.gpuTemp) ? qsTr("%1 %2°").arg(face.otherName).arg(FaceMath.digits(face.gpuTemp)) : ""
     }
 
     Mark {
         visible: face.showMark
         x: 301
-        y: 547
-        size: 38
+        y: 552
+        size: 36
         colour: "#3dff7a"
     }
 }

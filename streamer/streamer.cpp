@@ -159,6 +159,7 @@ void Streamer::readSettings()
     m_showFaces = screen.readEntry(Settings::showFaces, true);
     m_showMark = screen.readEntry(Settings::showMark, Settings::defaultShowMark);
     m_themeColours = screen.readEntry(Settings::themeColours, Settings::defaultThemeColours);
+    m_temperature = screen.readEntry(Settings::temperature, QString::fromLatin1(Settings::defaultTemperature));
     m_dimWhenIdle = screen.readEntry(Settings::dimWhenIdle, Settings::defaultDimWhenIdle);
     m_warnLiquidAbove = screen.readEntry(Settings::warnLiquidAbove, Settings::defaultWarnLiquidAbove);
     m_warnCpuLimitSeconds = screen.readEntry(Settings::warnCpuLimitSeconds, Settings::defaultWarnCpuLimitSeconds);
@@ -389,6 +390,7 @@ void Streamer::sample()
         {QStringLiteral("cpuLoad"), m_sensors.cpuLoad()},
         {QStringLiteral("coreLoads"), asList(m_sensors.coreLoads())},
         {QStringLiteral("now"), QDateTime::currentDateTime()},
+        {QStringLiteral("show"), m_temperature},
     };
     if (cooler.valid) {
         readings.insert(QStringLiteral("liquidTemp"), cooler.liquid);

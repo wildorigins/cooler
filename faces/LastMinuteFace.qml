@@ -50,12 +50,12 @@ FaceBase {
             }
 
             FaceText {
-                cx: 116
+                cx: 122
                 baseY: line.lineY - 8
-                size: 22
-                font.weight: 450
+                size: 28
+                font.weight: 550
                 color: face.ink
-                opacity: 0.45
+                opacity: 0.6
                 visible: face.has(face.low)
                 text: qsTr("%1°").arg(face.grid.base + face.grid.step * line.index)
             }
@@ -77,13 +77,13 @@ FaceBase {
     }
 
     FaceText {
-        baseY: 108
-        size: 24
-        spacing: 4
-        font.weight: 550
+        baseY: 112
+        size: 32
+        spacing: 3
+        font.weight: 600
         color: face.ink
-        opacity: 0.6
-        text: qsTr("CPU, LAST MINUTE")
+        opacity: 0.85
+        text: qsTr("%1, LAST MINUTE").arg(face.leadName)
     }
 
     Reading {
@@ -94,23 +94,23 @@ FaceBase {
     }
 
     FaceText {
-        cx: 250
-        baseY: 592
-        size: 26
-        font.weight: 450
+        cx: 230
+        baseY: 568
+        size: 32
+        font.weight: 550
         color: face.ink
-        opacity: 0.7
+        opacity: 0.9
         visible: face.has(face.low)
         text: qsTr("low %1°").arg(FaceMath.digits(face.low))
     }
 
     FaceText {
-        cx: 390
-        baseY: 592
-        size: 26
-        font.weight: 450
+        cx: 412
+        baseY: 568
+        size: 32
+        font.weight: 550
         color: face.ink
-        opacity: 0.7
+        opacity: 0.9
         visible: face.has(face.high)
         text: qsTr("high %1°").arg(FaceMath.digits(face.high))
     }

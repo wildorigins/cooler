@@ -116,6 +116,23 @@ Page {
                             onChosen: value => CoolerApp.rotation = value
                         }
                     }
+
+                    OptionRow {
+                        iconName: "cpu"
+                        title: qsTr("Temperature")
+                        description: CoolerApp.temperature === "both" ? qsTr("Takes turns every 5 s") : ""
+
+                        Segmented {
+                            accessibleName: qsTr("Temperature")
+                            options: [
+                                { value: "cpu", text: qsTr("CPU") },
+                                { value: "gpu", text: qsTr("GPU") },
+                                { value: "both", text: qsTr("Both") }
+                            ]
+                            value: CoolerApp.temperature
+                            onChosen: value => CoolerApp.temperature = value
+                        }
+                    }
                 }
             }
         }

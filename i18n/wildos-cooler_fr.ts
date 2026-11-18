@@ -182,12 +182,12 @@
     <context>
         <name>ClockFace</name>
         <message>
-            <source>%1° cpu</source>
-            <translation>%1° cpu</translation>
-        </message>
-        <message>
             <source>%1° liq</source>
             <translation>%1° liq</translation>
+        </message>
+        <message>
+            <source>%1° %2</source>
+            <translation>%1° %2</translation>
         </message>
     </context>
     <context>
@@ -389,6 +389,17 @@
         </message>
     </context>
     <context>
+        <name>FaceBase</name>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+    </context>
+    <context>
         <name>FaceRenderer</name>
         <message>
             <source>No OpenGL context could be made.</source>
@@ -535,20 +546,12 @@
     <context>
         <name>HiveFace</name>
         <message>
-            <source>CPU</source>
-            <translation>CPU</translation>
-        </message>
-        <message>
-            <source>GPU %1°</source>
-            <translation>GPU %1°</translation>
-        </message>
-        <message>
             <source>LIQ %1°</source>
             <translation>LIQ %1°</translation>
         </message>
         <message>
-            <source> · </source>
-            <translation> · </translation>
+            <source>%1 %2°</source>
+            <translation>%1 %2°</translation>
         </message>
     </context>
     <context>
@@ -565,16 +568,16 @@
             <translation>%1°</translation>
         </message>
         <message>
-            <source>CPU, LAST MINUTE</source>
-            <translation>CPU, DERNIÈRE MINUTE</translation>
-        </message>
-        <message>
             <source>low %1°</source>
             <translation>min %1°</translation>
         </message>
         <message>
             <source>high %1°</source>
             <translation>max %1°</translation>
+        </message>
+        <message>
+            <source>%1, LAST MINUTE</source>
+            <translation>%1, DERNIÈRE MINUTE</translation>
         </message>
     </context>
     <context>
@@ -880,10 +883,6 @@
     <context>
         <name>LiquidFace</name>
         <message>
-            <source>CPU</source>
-            <translation>CPU</translation>
-        </message>
-        <message>
             <source>%1°</source>
             <translation>%1°</translation>
         </message>
@@ -930,31 +929,27 @@
     <context>
         <name>MatrixFace</name>
         <message>
-            <source>CPU</source>
-            <translation>CPU</translation>
-        </message>
-        <message>
             <source>liq %1</source>
             <translation>liq %1</translation>
-        </message>
-        <message>
-            <source>gpu %1</source>
-            <translation>gpu %1</translation>
         </message>
         <message>
             <source> / </source>
             <translation> / </translation>
         </message>
+        <message>
+            <source>%1 %2</source>
+            <translation>%1 %2</translation>
+        </message>
     </context>
     <context>
         <name>NeonFace</name>
         <message>
-            <source>CPU</source>
-            <translation>CPU</translation>
-        </message>
-        <message>
             <source>LOAD %1%</source>
             <translation>CHARGE %1 %</translation>
+        </message>
+        <message>
+            <source>%1 %2°</source>
+            <translation>%1 %2°</translation>
         </message>
     </context>
     <context>
@@ -1058,12 +1053,12 @@
     <context>
         <name>ReactorFace</name>
         <message>
-            <source>CPU</source>
-            <translation>CPU</translation>
-        </message>
-        <message>
             <source>LOAD %1%</source>
             <translation>CHARGE %1 %</translation>
+        </message>
+        <message>
+            <source>%1 %2°</source>
+            <translation>%1 %2°</translation>
         </message>
     </context>
     <context>
@@ -1076,16 +1071,12 @@
     <context>
         <name>RgbRingFace</name>
         <message>
-            <source>CPU</source>
-            <translation>CPU</translation>
-        </message>
-        <message>
-            <source>GPU %1°</source>
-            <translation>GPU %1°</translation>
-        </message>
-        <message>
             <source>LIQ %1°</source>
             <translation>LIQ %1°</translation>
+        </message>
+        <message>
+            <source>%1 %2°</source>
+            <translation>%1 %2°</translation>
         </message>
     </context>
     <context>
@@ -1190,6 +1181,26 @@
             <source>CPU at its limit for 2 min</source>
             <translation>Processeur à sa limite 2 min</translation>
         </message>
+        <message>
+            <source>Temperature</source>
+            <translation>Température</translation>
+        </message>
+        <message>
+            <source>Takes turns every 5 s</source>
+            <translation>En alternance toutes les 5 s</translation>
+        </message>
+        <message>
+            <source>CPU</source>
+            <translation>CPU</translation>
+        </message>
+        <message>
+            <source>GPU</source>
+            <translation>GPU</translation>
+        </message>
+        <message>
+            <source>Both</source>
+            <translation>Les deux</translation>
+        </message>
     </context>
     <context>
         <name>StatusStrip</name>
@@ -1243,39 +1254,23 @@
     <context>
         <name>TunnelFace</name>
         <message>
-            <source>CPU</source>
-            <translation>CPU</translation>
-        </message>
-        <message>
-            <source>GPU %1°</source>
-            <translation>GPU %1°</translation>
-        </message>
-        <message>
             <source>LIQ %1°</source>
             <translation>LIQ %1°</translation>
         </message>
         <message>
-            <source> · </source>
-            <translation> · </translation>
+            <source>%1 %2°</source>
+            <translation>%1 %2°</translation>
         </message>
     </context>
     <context>
         <name>WarpFace</name>
         <message>
-            <source>CPU</source>
-            <translation>CPU</translation>
-        </message>
-        <message>
-            <source>GPU %1°</source>
-            <translation>GPU %1°</translation>
-        </message>
-        <message>
             <source>LIQ %1°</source>
             <translation>LIQ %1°</translation>
         </message>
         <message>
-            <source> · </source>
-            <translation> · </translation>
+            <source>%1 %2°</source>
+            <translation>%1 %2°</translation>
         </message>
     </context>
     <context>

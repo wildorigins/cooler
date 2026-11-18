@@ -64,6 +64,7 @@ private:
     bool m_showFaces = true;
     bool m_showMark = true;
     bool m_themeColours = true;
+    QString m_temperature;
     bool m_dimWhenIdle = true;
     int m_warnLiquidAbove = 0;
     int m_warnCpuLimitSeconds = 0;

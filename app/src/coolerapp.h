@@ -50,6 +50,8 @@ class CoolerApp : public QObject
     Q_PROPERTY(int rotation READ rotation WRITE setRotation NOTIFY rotationChanged)
     Q_PROPERTY(bool showMark READ showMark WRITE setShowMark NOTIFY showMarkChanged)
     Q_PROPERTY(bool themeColours READ themeColours WRITE setThemeColours NOTIFY themeColoursChanged)
+    // "cpu", "gpu" or "both": whose temperature the faces lead with.
+    Q_PROPERTY(QString temperature READ temperature WRITE setTemperature NOTIFY temperatureChanged)
     Q_PROPERTY(bool dimWhenIdle READ dimWhenIdle WRITE setDimWhenIdle NOTIFY dimWhenIdleChanged)
     Q_PROPERTY(int warnLiquidAbove READ warnLiquidAbove WRITE setWarnLiquidAbove NOTIFY warningChanged)
     Q_PROPERTY(int warnCpuLimitSeconds READ warnCpuLimitSeconds WRITE setWarnCpuLimitSeconds NOTIFY warningChanged)
@@ -109,6 +111,8 @@ public:
     bool showMark() const { return m_showMark; }
     void setShowMark(bool show);
     bool themeColours() const { return m_themeColours; }
+    QString temperature() const { return m_temperature; }
+    void setTemperature(const QString &temperature);
     void setThemeColours(bool use);
     bool dimWhenIdle() const { return m_dimWhenIdle; }
     void setDimWhenIdle(bool dim);
@@ -148,6 +152,7 @@ Q_SIGNALS:
     void rotationChanged();
     void showMarkChanged();
     void themeColoursChanged();
+    void temperatureChanged();
     void dimWhenIdleChanged();
     void warningChanged();
     void modeChanged();
@@ -173,6 +178,7 @@ private:
     int m_rotation = 0;
     bool m_showMark = false;
     bool m_themeColours = false;
+    QString m_temperature;
     bool m_dimWhenIdle = false;
     int m_warnLiquidAbove = 0;
     int m_warnCpuLimitSeconds = 0;

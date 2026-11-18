@@ -7,6 +7,8 @@ import "FaceMath.js" as FaceMath
 FaceBase {
     id: face
 
+    followsChoice: false
+
     readonly property real cpuTemp: number("cpuTemp", 99)
     readonly property real liquidTemp: number("liquidTemp", 52)
     readonly property string reason: reading("limitReason", undefined) ?? qsTr("At its limit")
@@ -76,9 +78,9 @@ FaceBase {
 
     FaceText {
         baseY: 220
-        size: 30
-        spacing: 6
-        font.weight: 550
+        size: 38
+        spacing: 5
+        font.weight: 600
         color: "#ff8a8a"
         text: qsTr("CPU")
     }
@@ -105,10 +107,10 @@ FaceBase {
     }
 
     FaceText {
-        baseY: 526
-        size: 28
-        font.weight: 450
-        opacity: 0.75
+        baseY: 530
+        size: 34
+        font.weight: 550
+        opacity: 0.9
         visible: face.has(face.liquidTemp)
         text: qsTr("liquid %1°").arg(FaceMath.digits(face.liquidTemp))
     }
@@ -116,8 +118,8 @@ FaceBase {
     Mark {
         visible: face.showMark
         x: 302
-        y: 560
-        size: 36
+        y: 556
+        size: 34
         colour: "#ff8a8a"
     }
 }

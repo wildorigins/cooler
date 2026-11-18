@@ -5,6 +5,8 @@ import "FaceMath.js" as FaceMath
 FaceBase {
     id: face
 
+    followsChoice: false
+
     readonly property var coreLoads: list("coreLoads", [62, 18, 41, 9, 27, 73, 12, 33, 8, 22, 5, 14, 11, 6, 19, 8])
     readonly property real cpuLoad: number("cpuLoad", coreLoads.length
                                             ? coreLoads.reduce((a, b) => a + b, 0) / coreLoads.length : 23)
@@ -40,12 +42,12 @@ FaceBase {
     }
 
     FaceText {
-        baseY: 112
-        size: 24
-        spacing: 5
-        font.weight: 550
+        baseY: 114
+        size: 32
+        spacing: 4
+        font.weight: 600
         color: face.ink
-        opacity: 0.6
+        opacity: 0.85
         text: qsTr("CPU LOAD")
     }
 
@@ -114,11 +116,11 @@ FaceBase {
     }
 
     FaceText {
-        baseY: 548
-        size: 28
-        font.weight: 450
+        baseY: 552
+        size: 36
+        font.weight: 550
         color: face.ink
-        opacity: 0.7
+        opacity: 0.9
         text: face.cores > 0 && face.has(face.cpuTemp) ? qsTr("%n cores · %1°", "", face.cores).arg(FaceMath.digits(face.cpuTemp))
             : face.cores > 0 ? qsTr("%n cores", "", face.cores)
             : face.has(face.cpuTemp) ? qsTr("%1°").arg(FaceMath.digits(face.cpuTemp)) : ""

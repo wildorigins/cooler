@@ -124,13 +124,13 @@ FaceBase {
     }
 
     FaceText {
-        baseY: 148
-        size: 30
-        spacing: 7
-        font.weight: 550
+        baseY: 150
+        size: 38
+        spacing: 6
+        font.weight: 600
         color: face.ink
-        opacity: 0.7
-        text: qsTr("CPU")
+        opacity: 0.85
+        text: face.leadName
     }
 
     Reading {
@@ -144,7 +144,7 @@ FaceBase {
     FaceText {
         visible: face.has(face.liquidTemp)
         cx: face.lowerPair ? 206 : 320
-        baseY: 520
+        baseY: 506
         size: 50
         font.weight: 500
         color: face.ink
@@ -154,20 +154,20 @@ FaceBase {
     FaceText {
         visible: face.has(face.liquidTemp)
         cx: face.lowerPair ? 206 : 320
-        baseY: 556
-        size: 24
-        font.weight: 450
+        baseY: 546
+        size: 32
+        font.weight: 550
         color: face.ink
-        opacity: 0.8
+        opacity: 0.9
         text: qsTr("liquid")
     }
 
     Rectangle {
         visible: face.lowerPair
         x: 319
-        y: 470
+        y: 458
         width: 2
-        height: 90
+        height: 96
         color: face.ink
         opacity: 0.3
     }
@@ -175,7 +175,7 @@ FaceBase {
     FaceText {
         visible: face.has(face.pumpRpm)
         cx: face.lowerPair ? 434 : 320
-        baseY: 520
+        baseY: 506
         size: 50
         font.weight: 500
         color: face.ink
@@ -185,11 +185,11 @@ FaceBase {
     FaceText {
         visible: face.has(face.pumpRpm)
         cx: face.lowerPair ? 434 : 320
-        baseY: 556
-        size: 24
-        font.weight: 450
+        baseY: 546
+        size: 32
+        font.weight: 550
         color: face.ink
-        opacity: 0.8
+        opacity: 0.9
         text: qsTr("pump rpm")
     }
 

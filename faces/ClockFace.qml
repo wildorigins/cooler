@@ -67,8 +67,8 @@ FaceBase {
     }
 
     FaceText {
-        baseY: 206
-        size: 30
+        baseY: 204
+        size: 36
         font.weight: 500
         color: face.ink
         opacity: 0.85
@@ -86,39 +86,39 @@ FaceBase {
 
     Rectangle {
         visible: face.has(face.cpuTemp)
-        x: face.pillPair ? 150 : 245
-        y: 436
-        width: 150
-        height: 62
-        radius: 31
+        x: face.pillPair ? 128 : 230
+        y: 430
+        width: 180
+        height: 72
+        radius: 36
         color: Qt.rgba(0, 0, 0, 0.34)
     }
 
     FaceText {
         visible: face.has(face.cpuTemp)
-        cx: face.pillPair ? 225 : 320
-        baseY: 478
-        size: 28
+        cx: face.pillPair ? 218 : 320
+        baseY: 479
+        size: 36
         font.weight: 500
         color: face.ink
-        text: qsTr("%1° cpu").arg(FaceMath.digits(face.cpuTemp))
+        text: qsTr("%1° %2").arg(FaceMath.digits(face.cpuTemp)).arg(face.leadName.toLowerCase())
     }
 
     Rectangle {
         visible: face.has(face.liquidTemp)
-        x: face.pillPair ? 340 : 245
-        y: 436
-        width: 150
-        height: 62
-        radius: 31
+        x: face.pillPair ? 332 : 230
+        y: 430
+        width: 180
+        height: 72
+        radius: 36
         color: Qt.rgba(0, 0, 0, 0.34)
     }
 
     FaceText {
         visible: face.has(face.liquidTemp)
-        cx: face.pillPair ? 415 : 320
-        baseY: 478
-        size: 28
+        cx: face.pillPair ? 422 : 320
+        baseY: 479
+        size: 36
         font.weight: 500
         color: face.ink
         text: qsTr("%1° liq").arg(FaceMath.digits(face.liquidTemp))
@@ -127,7 +127,7 @@ FaceBase {
     Mark {
         visible: face.showMark
         x: 300
-        y: 538
+        y: 542
         size: 40
         colour: face.ink
     }

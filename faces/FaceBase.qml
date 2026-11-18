@@ -27,14 +27,22 @@ Item {
     readonly property bool exampleOnly: readings === null || readings === undefined
 
     // Whose temperature leads, from the reading "show": the CPU, the GPU, or
-    // both taking turns every five seconds. With no GPU reading it stays on
-    // the CPU. A face about the CPU alone (its cores, its limit) or about
-    // both at once turns this off.
+    // both. With the GPU chosen its name leads even before its first reading
+    // comes, and its number stays off until then. With both chosen the
+    // CPU's and the GPU's numbers stand side by side (paired, through
+    // Reading); a face that cannot hold two (canPair off) takes turns every
+    // five seconds instead. Without a GPU reading, both is the CPU alone. A
+    // face about the CPU alone (its cores, its limit) or about both at once
+    // turns followsChoice off.
     property bool followsChoice: true
+    property bool canPair: true
     readonly property string choice: exampleOnly ? "cpu" : (readings["show"] ?? "cpu")
     readonly property bool gpuKnown: !exampleOnly && typeof readings["gpuTemp"] === "number" && readings["gpuTemp"] >= 0
-    readonly property bool onGpu: followsChoice && gpuKnown
-                                  && (choice === "gpu" || (choice === "both" && Math.floor(time / 5) % 2 === 1))
+    readonly property bool paired: followsChoice && canPair && choice === "both" && gpuKnown
+    readonly property bool onGpu: followsChoice && (choice === "gpu"
+                                  || (choice === "both" && !canPair && gpuKnown && Math.floor(time / 5) % 2 === 1))
+    // The GPU's number for the second place of a paired Reading.
+    readonly property string pairValue: paired ? Math.round(readings["gpuTemp"]).toString() : ""
     readonly property string leadName: onGpu ? qsTr("GPU") : qsTr("CPU")
     readonly property string otherName: onGpu ? qsTr("CPU") : qsTr("GPU")
     // With the GPU leading, a face asking for the CPU's readings is given

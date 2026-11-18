@@ -108,6 +108,7 @@ FaceBase {
     }
 
     FaceText {
+        id: lead
         baseY: 222
         size: 34
         spacing: 5
@@ -120,6 +121,9 @@ FaceBase {
         baseY: 352
         size: 150
         value: FaceMath.digits(face.cpuTemp)
+        pair: face.pairValue
+        label: lead
+        pairScale: 0.54
         fitWidth: 300
     }
 
@@ -128,7 +132,7 @@ FaceBase {
         size: 34
         font.weight: 600
         opacity: 0.9
-        text: face.has(face.gpuTemp) ? qsTr("%1 %2°").arg(face.otherName).arg(FaceMath.digits(face.gpuTemp)) : ""
+        text: face.has(face.gpuTemp) && !face.paired ? qsTr("%1 %2°").arg(face.otherName).arg(FaceMath.digits(face.gpuTemp)) : ""
     }
 
     FaceText {

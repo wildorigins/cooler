@@ -3,7 +3,7 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
-#include <QProcess>
+#include <QLibrary>
 #include <QSaveFile>
 #include <QStandardPaths>
 
@@ -16,8 +16,9 @@ namespace
 // Without a limit from the sensor: where current desktop processors start
 // to slow themselves down.
 constexpr double usualLimit = 95;
-// Asking the NVIDIA driver is a program run, so it is left running and
-// prints at this pace instead of being started for every reading.
+// The NVIDIA driver is asked less often than the kernel's sensors: a
+// graphics card's temperature moves slowly and each question goes to the
+// card.
 constexpr int nvidiaEverySeconds = 5;
 constexpr int historySeconds = 60;
 
@@ -93,20 +94,14 @@ void Sensors::start()
 void Sensors::stop()
 {
     m_timer.stop();
-    if (m_nvidia) {
-        m_nvidia->disconnect(this);
-        m_nvidia->kill();
-        m_nvidia->waitForFinished(500);
-        delete m_nvidia;
-        m_nvidia = nullptr;
-    }
+    stopNvidia();
 }
 
 // The processor's own sensor is coretemp on Intel (the whole package is the
 // one labelled "Package id 0") and k10temp or zenpower on AMD (temp1, the
 // control temperature the fans are meant to follow). The graphics card's is
 // the driver's hwmon where it has one; NVIDIA's own driver has none and is
-// asked through nvidia-smi.
+// asked through its management library, NVML.
 void Sensors::find()
 {
     m_found = true;
@@ -136,25 +131,57 @@ void Sensors::find()
     }
 }
 
+// NVML is what nvidia-smi itself reads from, and it comes with the driver
+// (libnvidia-ml1) however the driver was packaged: NVIDIA's own repository
+// leaves nvidia-smi out, so the program cannot be relied on. The library
+// is opened at start() and let go at stop().
 void Sensors::startNvidia()
 {
-    const QString tool = QStringLiteral("/usr/bin/nvidia-smi");
-    if (!m_gpuFile.isEmpty() || m_nvidia || !m_root.isEmpty() || !QFileInfo(tool).isExecutable()) {
+    if (!m_gpuFile.isEmpty() || m_nvml || !m_root.isEmpty()) {
         return;
     }
-    m_nvidia = new QProcess(this);
-    connect(m_nvidia, &QProcess::readyReadStandardOutput, this, [this]() {
-        const QList<QByteArray> lines = m_nvidia->readAllStandardOutput().trimmed().split('\n');
-        bool ok = false;
-        const double value = lines.constLast().trimmed().toDouble(&ok);
-        m_gpuTemperature = ok ? value : -1;
-    });
-    connect(m_nvidia, &QProcess::finished, this, [this]() {
-        m_gpuTemperature = -1;
-    });
-    m_nvidia->setStandardErrorFile(QProcess::nullDevice());
-    m_nvidia->start(tool, {QStringLiteral("--query-gpu=temperature.gpu"), QStringLiteral("--format=csv,noheader,nounits"), QStringLiteral("--id=0"),
-                           QStringLiteral("--loop=%1").arg(nvidiaEverySeconds)});
+    auto *library = new QLibrary(QStringLiteral("nvidia-ml"), 1);
+    const auto init = reinterpret_cast<int (*)()>(library->resolve("nvmlInit_v2"));
+    const auto handle = reinterpret_cast<int (*)(unsigned int, void **)>(library->resolve("nvmlDeviceGetHandleByIndex_v2"));
+    m_nvmlTemperature = reinterpret_cast<int (*)(void *, int, unsigned int *)>(library->resolve("nvmlDeviceGetTemperature"));
+    m_nvmlShutdown = reinterpret_cast<int (*)()>(library->resolve("nvmlShutdown"));
+    if (!init || !handle || !m_nvmlTemperature || !m_nvmlShutdown || init() != 0) {
+        library->unload();
+        delete library;
+        return;
+    }
+    m_nvml = library;
+    if (handle(0, &m_nvmlDevice) != 0) {
+        stopNvidia();
+        return;
+    }
+    m_nvidiaWait = 0;
+}
+
+void Sensors::stopNvidia()
+{
+    if (!m_nvml) {
+        return;
+    }
+    m_nvmlShutdown();
+    m_nvml->unload();
+    delete m_nvml;
+    m_nvml = nullptr;
+    m_nvmlDevice = nullptr;
+    m_gpuTemperature = -1;
+}
+
+void Sensors::readNvidia()
+{
+    if (!m_nvmlDevice || m_nvidiaWait-- > 0) {
+        return;
+    }
+    m_nvidiaWait = nvidiaEverySeconds - 1;
+    // NVML_TEMPERATURE_GPU is 0. Where the card is passed through without
+    // its sensor (WSL, some virtual machines) NVML answers 0 degrees, which
+    // a working card never is.
+    unsigned int value = 0;
+    m_gpuTemperature = m_nvmlTemperature(m_nvmlDevice, 0, &value) == 0 && value > 0 ? double(value) : -1;
 }
 
 void Sensors::read()
@@ -166,6 +193,7 @@ void Sensors::read()
     if (!m_gpuFile.isEmpty()) {
         m_gpuTemperature = degrees(m_gpuFile);
     }
+    readNvidia();
     remember(m_cpuHistory, m_cpuTemperature);
     remember(m_gpuHistory, m_gpuTemperature);
     readLoad();

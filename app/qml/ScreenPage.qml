@@ -120,7 +120,11 @@ Page {
                     OptionRow {
                         iconName: "cpu"
                         title: qsTr("Temperature")
-                        description: CoolerApp.temperature === "both" ? qsTr("Takes turns every 5 s") : ""
+                        // Without a graphics card temperature the GPU's number
+                        // stays off, so say why rather than seem to ignore the choice.
+                        description: CoolerApp.temperature !== "cpu" && CoolerApp.gpuTemperature < 0
+                                     ? qsTr("No GPU temperature found on this PC")
+                                     : CoolerApp.temperature === "both" ? qsTr("Side by side, Last minute takes turns") : ""
 
                         Segmented {
                             accessibleName: qsTr("Temperature")

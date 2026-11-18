@@ -124,6 +124,7 @@ FaceBase {
     }
 
     FaceText {
+        id: lead
         baseY: 150
         size: 38
         spacing: 6
@@ -138,6 +139,8 @@ FaceBase {
         size: 236
         colour: face.ink
         value: FaceMath.digits(face.cpuTemp)
+        pair: face.pairValue
+        label: lead
         fitWidth: 520
     }
 

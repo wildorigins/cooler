@@ -136,6 +136,7 @@ FaceBase {
     }
 
     FaceText {
+        id: lead
         baseY: 214
         size: 38 * face.fit
         spacing: 6
@@ -172,12 +173,14 @@ FaceBase {
             degreeRadius: 13
             degreeStroke: 6
             value: FaceMath.digits(face.cpuTemp)
+            pair: face.pairValue
+            label: lead
             fitWidth: 400
         }
     }
 
     Rectangle {
-        visible: temperature.value !== ""
+        visible: temperature.value !== "" && !temperature.paired
         x: temperature.cx + (temperature.ringX - temperature.cx) * temperature.fit - width / 2
         y: 386 - temperature.size * 0.35 - (124 - temperature.size * 0.35) * temperature.fit - height / 2
         width: 32 * temperature.fit
@@ -196,7 +199,7 @@ FaceBase {
         font.weight: face.heavy
         color: "#3dff7a"
         text: face.joined([face.has(face.liquidTemp) ? qsTr("liq %1").arg(FaceMath.digits(face.liquidTemp)) : "",
-                           face.has(face.gpuTemp) ? qsTr("%1 %2").arg(face.otherName.toLowerCase()).arg(FaceMath.digits(face.gpuTemp)) : ""], qsTr(" / "))
+                           face.has(face.gpuTemp) && !face.paired ? qsTr("%1 %2").arg(face.otherName.toLowerCase()).arg(FaceMath.digits(face.gpuTemp)) : ""], qsTr(" / "))
     }
 
     Mark {

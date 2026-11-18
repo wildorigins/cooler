@@ -5,6 +5,10 @@ import "FaceMath.js" as FaceMath
 FaceBase {
     id: face
 
+    // One minute's line is one temperature's, so with both chosen this
+    // face takes turns rather than standing two numbers over one line.
+    canPair: false
+
     readonly property var history: list("cpuHistory", [49, 50, 50, 52, 51, 53, 56, 60, 63, 62, 58, 55, 54, 52,
                                                            51, 52, 55, 57, 56, 54, 53, 54, 56, 58, 57, 55, 54, 54])
     readonly property real cpuTemp: number("cpuTemp", history.length ? history[history.length - 1] : 54)

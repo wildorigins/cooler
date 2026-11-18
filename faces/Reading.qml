@@ -1,14 +1,14 @@
 import QtQuick
 
-// A big number with the degree ring the board draws beside it. The board
-// places the ring for its two digit example; here it follows the number's
-// real width, and the whole reading shrinks when it would outgrow fitWidth,
-// so one and three digit values sit as well as the example does.
+// The face's main temperature: one number with its degree ring, or, when
+// the screen shows both temperatures (FaceBase.paired), the CPU's and the
+// GPU's side by side at a smaller size, each with its own name above it.
+// The names repeat the face's own label (`label`) in its font and place,
+// and that label is hidden meanwhile.
 Item {
     id: reading
 
     property string value: "54"
-    // The board's example for this number, which the ring's place is taken from.
     property string sample: "54"
     property real cx: 320
     property real baseY: 0
@@ -18,7 +18,6 @@ Item {
     property string family: "Albert Sans"
     property color colour: "#ffffff"
     property bool degree: true
-    // Off when a face draws the ring itself, outside an effect on the number.
     property bool ringShown: degree
     property real degreeOffset: 0.66 * size
     property real degreeRise: 0.6 * size
@@ -26,54 +25,92 @@ Item {
     property real degreeStroke: 0.03 * size
     property real fitWidth: 0
 
-    readonly property real grown: (valueMetrics.advanceWidth - sampleMetrics.advanceWidth) / 2
-    readonly property real ringX: cx + degreeOffset + grown
-    // Right edge of the number itself, for a face that sets a unit after it.
-    readonly property real numberRight: cx + valueMetrics.advanceWidth / 2
-    readonly property real reach: Math.max(valueMetrics.advanceWidth / 2,
-                                           degree ? degreeOffset + grown + degreeRadius + degreeStroke / 2 : 0)
-    readonly property real fit: fitWidth > 0 && reach * 2 > fitWidth ? fitWidth / (reach * 2) : 1
+    // The second number; empty shows the one.
+    property string pair: ""
+    property var label: null
+    property string firstName: qsTr("CPU")
+    property string secondName: qsTr("GPU")
+    readonly property bool paired: pair !== ""
 
-    transform: Scale {
-        origin.x: reading.cx
-        origin.y: reading.baseY - reading.size * 0.35
-        xScale: reading.fit
-        yScale: reading.fit
-    }
+    // At this share of the single size two numbers of two digits and their
+    // rings fit where one stood.
+    property real pairScale: 0.6
+    readonly property real pairSize: size * pairScale
+    readonly property real pairStep: Math.max(pairSize * 0.92, fitWidth > 0 ? fitWidth / 4 : 0)
+    // The smaller numbers sit on a baseline raised by half the height they
+    // lost, so the pair stays centred where the one number was.
+    readonly property real pairBaseY: baseY - (size - pairSize) * 0.36
 
-    TextMetrics {
-        id: valueMetrics
-        font: number.font
-        text: reading.value
-    }
+    // What a face reads to place things against the single number.
+    readonly property real grown: one.grown
+    readonly property real ringX: one.ringX
+    readonly property real numberRight: one.numberRight
+    readonly property real reach: one.reach
+    readonly property real fit: one.fit
 
-    TextMetrics {
-        id: sampleMetrics
-        font: number.font
-        text: reading.sample
-    }
-
-    FaceText {
-        id: number
+    Degrees {
+        id: one
+        visible: !reading.paired
+        value: reading.value
+        sample: reading.sample
         cx: reading.cx
         baseY: reading.baseY
         size: reading.size
+        weight: reading.weight
         spacing: reading.spacing
-        font.family: reading.family
-        font.weight: reading.weight
-        color: reading.colour
-        text: reading.value
+        family: reading.family
+        colour: reading.colour
+        degree: reading.degree
+        ringShown: reading.ringShown
+        degreeOffset: reading.degreeOffset
+        degreeRise: reading.degreeRise
+        degreeRadius: reading.degreeRadius
+        degreeStroke: reading.degreeStroke
+        fitWidth: reading.fitWidth
     }
 
-    Rectangle {
-        visible: reading.ringShown && reading.value !== ""
-        x: reading.ringX - width / 2
-        y: reading.baseY - reading.degreeRise - height / 2
-        width: reading.degreeRadius * 2 + reading.degreeStroke
-        height: width
-        radius: width / 2
-        color: "transparent"
-        border.width: reading.degreeStroke
-        border.color: reading.colour
+    Repeater {
+        model: reading.paired ? [reading.value, reading.pair] : []
+
+        Degrees {
+            required property string modelData
+            required property int index
+            value: modelData
+            cx: reading.cx + (index === 0 ? -reading.pairStep : reading.pairStep)
+            baseY: reading.pairBaseY
+            size: reading.pairSize
+            weight: reading.weight
+            spacing: reading.spacing * reading.pairScale
+            family: reading.family
+            colour: reading.colour
+            degree: reading.degree
+            ringShown: reading.degree
+            fitWidth: reading.pairStep * 1.9
+        }
+    }
+
+    Repeater {
+        model: reading.paired && reading.label ? [reading.firstName, reading.secondName] : []
+
+        FaceText {
+            required property string modelData
+            required property int index
+            cx: reading.cx + (index === 0 ? -reading.pairStep : reading.pairStep)
+            baseY: reading.label.baseY
+            size: reading.label.size
+            spacing: reading.label.spacing
+            font.family: reading.label.font.family
+            font.weight: reading.label.font.weight
+            color: reading.label.color
+            opacity: reading.label.opacity
+            text: modelData
+        }
+    }
+
+    Binding {
+        when: reading.paired && reading.label !== null
+        target: reading.label
+        property: "visible"
+        value: false
     }
 }

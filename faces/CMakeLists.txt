@@ -31,6 +31,7 @@ qt_add_qml_module(wildos-cooler-faces
         FaceBase.qml
         FaceText.qml
         Reading.qml
+        Degrees.qml
         Mark.qml
         Streak.qml
         TickRing.qml

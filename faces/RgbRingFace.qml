@@ -9,7 +9,7 @@ FaceBase {
     readonly property real liquidTemp: number("liquidTemp", 34)
     // With one of the two not known, the other takes the middle and the
     // dot between them goes.
-    readonly property bool lowerPair: has(gpuTemp) && has(liquidTemp)
+    readonly property bool lowerPair: has(gpuTemp) && has(liquidTemp) && !paired
 
     ShaderEffect {
         property real turn: FaceMath.phase(face.time, 7, 0)
@@ -26,6 +26,7 @@ FaceBase {
     }
 
     FaceText {
+        id: lead
         baseY: 186
         size: 38
         spacing: 6
@@ -38,6 +39,8 @@ FaceBase {
         baseY: 396
         size: 228
         value: FaceMath.digits(face.cpuTemp)
+        pair: face.pairValue
+        label: lead
         fitWidth: 450
     }
 
@@ -58,7 +61,7 @@ FaceBase {
 
     FaceText {
         id: gpu
-        visible: face.has(face.gpuTemp)
+        visible: face.has(face.gpuTemp) && !face.paired
         centred: !face.lowerPair
         cx: face.lowerPair ? 224 + gpuSample.advanceWidth / 2 - width : 320
         baseY: 482

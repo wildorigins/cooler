@@ -1186,8 +1186,12 @@
             <translation>Température</translation>
         </message>
         <message>
-            <source>Takes turns every 5 s</source>
-            <translation>En alternance toutes les 5 s</translation>
+            <source>Side by side, Last minute takes turns</source>
+            <translation>Côte à côte, Dernière minute en alternance</translation>
+        </message>
+        <message>
+            <source>No GPU temperature found on this PC</source>
+            <translation>Aucune température de GPU trouvée sur ce PC</translation>
         </message>
         <message>
             <source>CPU</source>

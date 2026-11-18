@@ -6,12 +6,13 @@
 #include <QString>
 #include <QTimer>
 
-class QProcess;
+class QLibrary;
 
 // The readings that do not come from the cooler: the processor's
 // temperature and load and the graphics card's temperature, read on this PC
-// from the kernel (hwmon in /sys/class/hwmon, /proc/stat). Shared by the
-// Cooler window and the program that draws the faces. Nothing is read until
+// from the kernel (hwmon in /sys/class/hwmon, /proc/stat) and, for NVIDIA
+// cards, from the driver's NVML library. Shared by the Cooler window and the
+// program that draws the faces. Nothing is read until
 // start(), and nothing after stop(), so a program that is showing nothing
 // costs nothing.
 //
@@ -61,13 +62,19 @@ private:
     void readLoad();
     void noteHighest();
     void startNvidia();
+    void stopNvidia();
+    void readNvidia();
 
     QTimer m_timer;
     QString m_root;
     bool m_found = false;
     QString m_cpuFile;
     QString m_gpuFile;
-    QProcess *m_nvidia = nullptr;
+    QLibrary *m_nvml = nullptr;
+    void *m_nvmlDevice = nullptr;
+    int (*m_nvmlTemperature)(void *, int, unsigned int *) = nullptr;
+    int (*m_nvmlShutdown)() = nullptr;
+    int m_nvidiaWait = 0;
 
     double m_cpuTemperature = -1;
     double m_cpuLimit = 95;

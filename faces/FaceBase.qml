@@ -1,0 +1,112 @@
+import QtQuick
+import QtQuick.Shapes
+
+// What every face shares: the 640 unit drawing space, the round edge, the
+// sheen the board lays over each face, and the properties the app and the
+// renderer drive. A face puts its drawing inside as children and positions
+// it in board units, whatever size the face itself is given.
+Item {
+    id: face
+
+    property real time: 0
+    // null draws the board's own example. An object is the truth: whatever
+    // it leaves out, or gives as null or below nought, is not known and
+    // is left off the face.
+    property var readings: null
+    property bool showMark: true
+    property var themeColours: null
+    // The cooler's own screen is round, so the renderer that feeds it can
+    // turn this off and save the extra pass.
+    property bool circular: true
+
+    readonly property bool themed: themeColours !== null && themeColours !== undefined
+    readonly property real unit: width / 640
+
+    default property alias content: stage.data
+
+    readonly property bool exampleOnly: readings === null || readings === undefined
+
+    // A reading of any kind, or undefined when it is not known.
+    function reading(name, example) {
+        if (face.exampleOnly)
+            return example
+        const v = face.readings[name]
+        return v === null ? undefined : v
+    }
+
+    // A temperature, speed or load. Not known is NaN, which has() tells and
+    // FaceMath.digits() writes as nothing; a face never shows a number it
+    // was not given.
+    function number(name, example) {
+        const v = reading(name, example)
+        return typeof v === "number" && isFinite(v) && v >= 0 ? v : NaN
+    }
+
+    function list(name, example) {
+        const v = reading(name, example)
+        return v !== undefined && v !== null && v.length !== undefined ? v : []
+    }
+
+    function has(value) {
+        return !isNaN(value)
+    }
+
+    // The parts that are there, with the separator between them only.
+    function joined(parts, separator) {
+        return parts.filter(part => part !== "").join(separator)
+    }
+
+    // A theme colour, or the board's own when no theme is set.
+    function themeColour(name, own) {
+        if (!face.themed)
+            return own
+        const v = face.themeColours[name]
+        return v === undefined || v === null ? own : v
+    }
+
+    implicitWidth: 640
+    implicitHeight: 640
+
+    Item {
+        anchors.fill: parent
+        clip: !face.circular
+        layer.enabled: face.circular
+        layer.smooth: true
+        layer.effect: ShaderEffect {
+            property real feather: 3 / Math.max(1, face.width)
+            fragmentShader: Qt.resolvedUrl("shaders/round.frag.qsb")
+        }
+
+        Rectangle {
+            anchors.fill: parent
+            color: "#000000"
+        }
+
+        Item {
+            width: 640
+            height: 640
+            scale: face.unit
+            transformOrigin: Item.TopLeft
+
+            Item {
+                id: stage
+                anchors.fill: parent
+            }
+
+            Shape {
+                anchors.fill: parent
+                preferredRendererType: Shape.CurveRenderer
+                ShapePath {
+                    strokeColor: "transparent"
+                    fillGradient: LinearGradient {
+                        x1: 30.2; y1: -25.3
+                        x2: 609.8; y2: 665.3
+                        GradientStop { position: 0; color: Qt.rgba(1, 1, 1, 0.07) }
+                        GradientStop { position: 0.38; color: Qt.rgba(1, 1, 1, 0) }
+                    }
+                    PathRectangle { width: 640; height: 640 }
+                }
+            }
+        }
+    }
+}

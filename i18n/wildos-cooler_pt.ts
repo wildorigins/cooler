@@ -230,7 +230,7 @@
         </message>
         <message>
             <source>Your own</source>
-            <translation>Personalizado</translation>
+            <translation>O seu</translation>
         </message>
         <message>
             <source>Drag the points on the chart.</source>
@@ -238,7 +238,7 @@
         </message>
         <message>
             <source>CPU</source>
-            <translation>CPU</translation>
+            <translation>Processador</translation>
         </message>
         <message>
             <source>°C</source>
@@ -771,7 +771,7 @@
         </message>
         <message>
             <source>Off</source>
-            <translation>Desativado</translation>
+            <translation>Desligado</translation>
         </message>
         <message>
             <source>White light</source>
@@ -911,7 +911,7 @@
         </message>
         <message>
             <source>About this cooler</source>
-            <translation>Acerca deste cooler</translation>
+            <translation>Acerca de</translation>
         </message>
         <message>
             <source>Lighting</source>

@@ -911,7 +911,7 @@
         </message>
         <message>
             <source>About this cooler</source>
-            <translation>Over deze cooler</translation>
+            <translation>Info</translation>
         </message>
         <message>
             <source>Lighting</source>

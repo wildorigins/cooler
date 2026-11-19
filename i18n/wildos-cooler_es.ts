@@ -5,7 +5,7 @@
         <name>AboutPage</name>
         <message>
             <source>About this cooler</source>
-            <translation>Acerca de este refrigerador</translation>
+            <translation>Acerca de este Cooler</translation>
         </message>
         <message>
             <source>Liquid cooler with a screen, fans and lighting</source>
@@ -230,7 +230,7 @@
         </message>
         <message>
             <source>Your own</source>
-            <translation>Personalizado</translation>
+            <translation>El tuyo</translation>
         </message>
         <message>
             <source>Drag the points on the chart.</source>
@@ -238,7 +238,7 @@
         </message>
         <message>
             <source>CPU</source>
-            <translation>CPU</translation>
+            <translation>Procesador</translation>
         </message>
         <message>
             <source>°C</source>
@@ -647,7 +647,7 @@
         </message>
         <message>
             <source>Cooler</source>
-            <translation>Refrigerador</translation>
+            <translation>Cooler</translation>
         </message>
         <message>
             <source>Keyboard</source>
@@ -771,7 +771,7 @@
         </message>
         <message>
             <source>Off</source>
-            <translation>Desactivado</translation>
+            <translation>Apagado</translation>
         </message>
         <message>
             <source>White light</source>
@@ -911,7 +911,7 @@
         </message>
         <message>
             <source>About this cooler</source>
-            <translation>Acerca de este refrigerador</translation>
+            <translation>Acerca de</translation>
         </message>
         <message>
             <source>Lighting</source>
@@ -919,7 +919,7 @@
         </message>
         <message>
             <source>Cooler</source>
-            <translation>Refrigerador</translation>
+            <translation>Cooler</translation>
         </message>
         <message>
             <source>No cooler found</source>
@@ -1354,7 +1354,7 @@
         <name>main</name>
         <message>
             <source>Cooler</source>
-            <translation>Refrigerador</translation>
+            <translation>Cooler</translation>
         </message>
         <message>
             <source>Getting ready</source>

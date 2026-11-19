@@ -911,7 +911,7 @@
         </message>
         <message>
             <source>About this cooler</source>
-            <translation>Über diesen Kühler</translation>
+            <translation>Info</translation>
         </message>
         <message>
             <source>Lighting</source>
@@ -919,7 +919,7 @@
         </message>
         <message>
             <source>Cooler</source>
-            <translation>Kühler</translation>
+            <translation>Cooler</translation>
         </message>
         <message>
             <source>No cooler found</source>
@@ -1354,7 +1354,7 @@
         <name>main</name>
         <message>
             <source>Cooler</source>
-            <translation>Kühler</translation>
+            <translation>Cooler</translation>
         </message>
         <message>
             <source>Getting ready</source>

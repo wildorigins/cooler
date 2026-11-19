@@ -238,7 +238,7 @@
         </message>
         <message>
             <source>CPU</source>
-            <translation>CPU</translation>
+            <translation>Procesor</translation>
         </message>
         <message>
             <source>°C</source>
@@ -913,7 +913,7 @@
         </message>
         <message>
             <source>About this cooler</source>
-            <translation>Informacje o chłodzeniu</translation>
+            <translation>Informacje</translation>
         </message>
         <message>
             <source>Lighting</source>
@@ -921,7 +921,7 @@
         </message>
         <message>
             <source>Cooler</source>
-            <translation>Chłodzenie</translation>
+            <translation>Cooler</translation>
         </message>
         <message>
             <source>No cooler found</source>
@@ -1356,7 +1356,7 @@
         <name>main</name>
         <message>
             <source>Cooler</source>
-            <translation>Chłodzenie</translation>
+            <translation>Cooler</translation>
         </message>
         <message>
             <source>Getting ready</source>

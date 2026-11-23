@@ -1,3 +1,10 @@
+wildos-cooler (0.1.9) trixie; urgency=medium
+
+  * Moving the pointer along a list or menu lights one row at a time; the
+    row it leaves clears at once instead of fading out beside the next.
+
+ -- Wild OS Developers <dev@wildos.io>  Mon, 23 Nov 2026 15:52:08 +0000
+
 wildos-cooler (0.1.8) trixie; urgency=medium
 
   * The liquid temperature reads correctly while faces show on the cooler,

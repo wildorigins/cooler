@@ -1,3 +1,11 @@
+wildos-cooler (0.1.11) trixie; urgency=medium
+
+  * The cooler's screen shows its own liquid temperature from shutdown
+    until the faces start again after signing in, instead of freezing on
+    the last face of the session before.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 16:08:04 +0000
+
 wildos-cooler (0.1.10) trixie; urgency=medium
 
   * No longer crashes when closed while a dialog is still open.

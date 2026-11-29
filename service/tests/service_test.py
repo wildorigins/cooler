@@ -178,6 +178,22 @@ def main():
     check("stopped mid-stream, the last frame finishes, then the liquid screen, then nothing", clean)
     if clean:
         stop(process)
+
+    # A restart must not leave the last session's frame up until someone
+    # signs in, nor a stop with no stream open.
+    if os.path.exists(events):
+        os.unlink(events)
+    def happened():
+        try:
+            with open(events, encoding="utf-8") as handle:
+                return handle.read().splitlines()
+        except FileNotFoundError:
+            return []
+
+    process, cooler = start("kraken", state)
+    check("started, the cooler shows its own screen before anything else", happened()[:1] == ["liquid"])
+    stop(process)
+    check("stopped with no faces streaming, the liquid screen, then nothing", happened()[-2:] == ["liquid", "closed"])
     raise SystemExit(1 if check.failed else 0)
 
 

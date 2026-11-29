@@ -148,6 +148,14 @@ class Service(dbus.service.Object):
                 return
             self.lost = False
             log.info("%s, firmware %s, screen %d", self._cooler.model, self._cooler.firmware, self._cooler.size)
+            # The cooler's own liquid screen until someone signs in and the
+            # faces take over: it keeps showing the last thing it was given,
+            # so after a restart its screen sat on the last frame of the
+            # session before, readings and all, until the faces started.
+            try:
+                self._cooler.show_liquid()
+            except Exception:
+                log.exception("showing the liquid screen")
             for channel, points in self._state.get("curves", {}).items():
                 try:
                     self._cooler.set_curve(channel, [tuple(p) for p in points])
@@ -341,7 +349,6 @@ class Service(dbus.service.Object):
         self.Changed()
 
     def shutdown(self):
-        streaming = self._frames is not None
         self._stop_frames()
         # Nothing may reach the cooler after this: a process that ends in the
         # middle of a picture transfer leaves the cooler waiting for the rest,
@@ -350,11 +357,13 @@ class Service(dbus.service.Object):
         with self._lock:
             if self._cooler is None:
                 return
-            if streaming:
-                try:
-                    self._cooler.show_liquid()
-                except Exception:
-                    log.exception("going back to the liquid screen")
+            # Whether or not faces were streaming at this moment: the stream
+            # may have ended already and left its last frame up, and that
+            # frame would stay through the restart, its readings frozen.
+            try:
+                self._cooler.show_liquid()
+            except Exception:
+                log.exception("going back to the liquid screen")
             self._cooler.close()
             self._cooler = None
 

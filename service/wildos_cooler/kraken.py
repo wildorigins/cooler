@@ -221,9 +221,12 @@ class Kraken:
         if units > self._slot_units:
             log.warning("the stored picture is larger than a slot")
             return False
-        if self._showing_hold:
-            # Never empty the slot the screen is playing from.
-            self.show_liquid()
+        # Never empty the slot the screen is playing from. Off it first
+        # whatever this process thinks is showing: after a restart (an
+        # update restarts the service) the screen is still playing the
+        # picture the last one left up, and emptying it under the screen
+        # turned the screen off until its brightness was sent again.
+        self.show_liquid()
         self._hold_ready = False
         self._request([0x36, 0x03])
         self._delete(HOLD_SLOT)
@@ -233,6 +236,11 @@ class Kraken:
         self._bulk(_TRANSFER_HEADER + bytes([_KIND_GIF, 0, 0, 0]) + len(data).to_bytes(4, "little"))
         self._bulk(data)
         self._hold_ready = self._ack([0x36, 0x02])
+        # The screen's light back on, in case anything above turned it off.
+        try:
+            self._dev.set_screen("lcd", "brightness", self.brightness)
+        except Exception:
+            log.warning("could not set the screen's brightness again", exc_info=True)
         return self._hold_ready
 
     def show_hold(self, store: bool = True) -> bool:

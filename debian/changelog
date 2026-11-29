@@ -1,3 +1,10 @@
+wildos-cooler (0.1.13) trixie; urgency=medium
+
+  * The cooler's screen no longer goes dark when Wild OS updates Cooler or
+    restarts its service while the W is showing.
+
+ -- Wild OS Developers <dev@wildos.io>  Sun, 29 Nov 2026 18:24:47 +0000
+
 wildos-cooler (0.1.12) trixie; urgency=medium
 
   * Before signing in, when locked and after shutting down, the cooler's

@@ -154,6 +154,19 @@ class KrakenProtocol(unittest.TestCase):
         delete = next(i for i, c in enumerate(dev.commands) if c[:2] == [0x32, 0x02])
         self.assertLess(switch, delete)
 
+    def test_after_a_restart_the_screen_leaves_the_slot_first(self):
+        # A new service doesn't know the screen is still playing the
+        # stored picture the last one left up.
+        dev = FakeDev()
+        cooler = cooler_with(dev)
+        cooler.size = 320
+        cooler._slot_units = 401
+        cooler._hold_gif = lambda: b"GIF89a" + bytes(1000)
+        self.assertTrue(cooler.store_hold())
+        switch = dev.commands.index([0x38, 0x01, 0x02])
+        delete = dev.commands.index([0x32, 0x02, kraken.HOLD_SLOT])
+        self.assertLess(switch, delete)
+
     def test_rotated_picture_is_still_a_gif(self):
         cooler = cooler_with(FakeDev())
         cooler.size = 320

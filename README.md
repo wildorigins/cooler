@@ -24,6 +24,8 @@ It is one of [Wild OS](https://wildos.io)'s own apps. You install it from the Wi
 
 **Kept on your PC.** Settings are saved locally. Cooler makes no network connections, has no account and does no tracking.
 
+<p align="center"><img src="docs/images/app-lighting.png" alt="The Lighting page: every lit part in the PC, with one effect across all of them" width="100%"></p>
+
 ## The faces
 
 <p align="center"><img src="docs/images/faces.png" alt="The twelve faces: Liquid, Clock, Last minute, Both, Cores, Warp, Tunnel, Reactor, Hive, Matrix, Neon and RGB ring" width="100%"></p>
@@ -38,6 +40,8 @@ These pictures are rendered from the same QML that draws on the cooler, using th
 | Both | CPU and GPU side by side over the last minute |
 | Cores | Load on every core, and the overall load |
 | Warp, Tunnel, Reactor, Hive, Matrix, Neon, RGB ring | Animated faces around the temperature, most with GPU and liquid or load underneath |
+
+<p align="center"><img src="docs/images/app-screen.png" alt="The Screen page: the face on the cooler now, the twelve faces to choose from and the screen options" width="100%"></p>
 
 Options on the Screen page:
 
@@ -75,6 +79,8 @@ Pump speed, per cent, at each liquid temperature:
 | Balanced | 60 | 65 | 78 | 96 | 100 |
 | Performance | 70 | 83 | 100 | 100 | 100 |
 
+<p align="center"><img src="docs/images/app-cooling.png" alt="The Cooling page: readings, the three modes and the fan curve" width="100%"></p>
+
 Extra options:
 
 - **Your own curve.** Drag the points on the chart, with one curve for the fans and one for the pump.
@@ -94,6 +100,8 @@ Cooler works with NZXT Kraken coolers that have a screen. Other makes are not su
 | Kraken Elite RGB (2024) | `1e71:3012` | Round, 640 by 640 |
 
 The cooler connects over its internal USB lead to a header on the motherboard. Fans plugged into the cooler are controlled by Cooler. Fans plugged into the motherboard are left to the motherboard, and Cooler says so.
+
+<p align="center"><img src="docs/images/app-about.png" alt="The About page: the cooler, how it is connected and what works on Wild OS" width="100%"></p>
 
 What works and what does not:
 

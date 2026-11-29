@@ -106,7 +106,7 @@ def main():
     time.sleep(0.5)
     sock.close()
     check("sixty frames are taken without waiting for the cooler (%.2f s)" % wrote_in, wrote_in < 1.0)
-    check("with the socket closed the cooler shows its own screen again", seen(state)["liquidScreen"])
+    check("with the socket closed the cooler shows the stored picture again", seen(state)["holdScreen"])
 
     flat = [[20, 100], [59, 100]]
     cooler.SetCurve("fan", [(20, 25), (59, 100)])
@@ -168,14 +168,14 @@ def main():
         with open(events, encoding="utf-8") as handle:
             seq = handle.read().splitlines()
         clean = (
-            seq[-2:] == ["liquid", "closed"]
+            seq[-2:] == ["hold switched", "closed"]
             and seq.count("frame") == seq.count("frame done")
             and all(seq[i + 1] == "frame done" for i, e in enumerate(seq) if e == "frame")
         )
         if not clean:
             break
         process, cooler = start("kraken", state)
-    check("stopped mid-stream, the last frame finishes, then the liquid screen, then nothing", clean)
+    check("stopped mid-stream, the last frame finishes, then a switch to the stored picture, then nothing", clean)
     if clean:
         stop(process)
 
@@ -191,9 +191,10 @@ def main():
             return []
 
     process, cooler = start("kraken", state)
-    check("started, the cooler shows its own screen before anything else", happened()[:1] == ["liquid"])
+    check("started, the cooler shows the stored picture before anything else", happened()[:1] == ["hold"])
     stop(process)
-    check("stopped with no faces streaming, the liquid screen, then nothing", happened()[-2:] == ["liquid", "closed"])
+    check("stopped with no faces streaming, a switch to the stored picture, then nothing",
+          happened()[-2:] == ["hold switched", "closed"])
     raise SystemExit(1 if check.failed else 0)
 
 

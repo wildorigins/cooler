@@ -2,7 +2,7 @@
 
 # Cooler
 
-Cooler runs an NZXT Kraken liquid cooler from the Linux desktop. It draws live faces on the cooler's round screen, sets how fast the pump and fans run, and controls the lighting.
+Cooler runs an NZXT Kraken liquid cooler from the Linux desktop. It draws live faces on the cooler's round screen, and sets how fast the pump and fans run. Lighting is on the way.
 
 It is one of [Wild OS](https://wildos.io)'s own apps. You install it from the Wild OS Store, and it only appears in Start on a PC that has a supported cooler plugged in.
 
@@ -18,13 +18,11 @@ It is one of [Wild OS](https://wildos.io)'s own apps. You install it from the Wi
 
 **Pump and fans.** Quiet, Balanced and Performance modes, or a curve of your own that you drag on a chart. The curves are kept by a system service, so they are back in place at start-up before anyone signs in, and they still apply with the app closed.
 
-**Lighting.** Every lit part in the PC, with one effect across all of them or a different one for each part.
+**Lighting, not working yet.** The Lighting page is there, but it doesn't change any lights yet. When it does, it will cover every lit part in the PC.
 
 **Readings.** Liquid temperature, pump and fan speeds, CPU temperature with the day's highest, all updating once a second.
 
 **Kept on your PC.** Settings are saved locally. Cooler makes no network connections, has no account and does no tracking.
-
-<p align="center"><img src="docs/images/app-lighting.png" alt="The Lighting page: every lit part in the PC, with one effect across all of them" width="100%"></p>
 
 ## The faces
 
@@ -109,7 +107,7 @@ What works and what does not:
 | --- | --- |
 | Screen faces | Yes, all thirteen, with live readings |
 | Pump and fan speeds | Yes, modes and your own curve |
-| Lighting | Yes, every lit part in the PC |
+| Lighting | Not yet. The page is there but doesn't change any lights yet. |
 | Temperature readings | Yes: liquid, pump and fan speeds |
 | Firmware updates | No. These need the maker's own software. |
 
@@ -126,7 +124,7 @@ What works and what does not:
 | Languages | English and 43 translations |
 | Toolkit | Qt 6.8 and QML, KDE Frameworks 6 |
 | Cooler driver | [liquidctl](https://github.com/liquidctl/liquidctl), with Cooler's own frame sender for the screen |
-| Lighting | Through `wildos-lighting` and OpenRGB |
+| Lighting | Not working yet. It will go through `wildos-lighting` and OpenRGB |
 | Settings | `~/.config/wildoscoolerrc`, and `/var/lib/wildos-cooler/state.json` for the curves |
 | Licence | GPL-3.0-or-later |
 

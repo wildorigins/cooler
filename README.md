@@ -14,7 +14,7 @@ It is one of [Wild OS](https://wildos.io)'s own apps. You install it from the Wi
 
 ## What it does
 
-**Screen faces.** Twelve faces to choose from, drawn live with this PC's own readings: CPU and GPU temperature, liquid temperature, pump speed, CPU load and a graph of the last minute. A thirteenth, red warning face takes over by itself when things get too hot.
+**Screen faces.** Ten bold faces made to be read from across a desk, twelve classic ones, or a picture or GIF of your own, all drawn live with this PC's own readings: CPU and GPU temperature, liquid temperature, pump speed, CPU load and a graph of the last minute. A red warning face takes over by itself when things get too hot.
 
 **Pump and fans.** Quiet, Balanced and Performance modes, or a curve of your own that you drag on a chart. The curves are kept by a system service, so they are back in place at start-up before anyone signs in, and they still apply with the app closed.
 
@@ -26,12 +26,26 @@ It is one of [Wild OS](https://wildos.io)'s own apps. You install it from the Wi
 
 ## The faces
 
-<p align="center"><img src="docs/images/faces.png" alt="The twelve faces: Liquid, Clock, Last minute, Both, Cores, Warp, Tunnel, Reactor, Hive, Matrix, Neon and RGB ring" width="100%"></p>
+<p align="center"><img src="docs/images/faces-bold.png" alt="The ten bold faces: Tide, Dial, Pair, Trio, Plain, Pulse, Bars, Big clock, Hands and Stack" width="100%"></p>
 
-These pictures are rendered from the same QML that draws on the cooler, using the faces' built-in example readings.
+The bold faces carry one heavy number each and plenty of black around it, so the screen reads through a side panel. Their rings take the ring colour you choose.
+
+<p align="center"><img src="docs/images/faces.png" alt="The twelve classic faces: Liquid, Clock, Last minute, Both, Cores, Warp, Tunnel, Reactor, Hive, Matrix, Neon and RGB ring" width="100%"></p>
+
+These pictures are rendered from the same QML that draws on the cooler.
 
 | Face | Shows |
 | --- | --- |
+| Tide | The temperature over a wave that rises as it warms, with the liquid temperature |
+| Dial | One thick ring filled to the temperature |
+| Pair | CPU and GPU, each with its own arc down one side |
+| Trio | The temperature on a ring, with the other temperature and the liquid's beside it |
+| Plain | The temperature as large as it goes |
+| Pulse | The temperature over a line of the last minute |
+| Bars | CPU load with a bar for each core |
+| Big clock | Time and date over drifting colour, the seconds round the rim |
+| Hands | A watch face |
+| Stack | Hours over minutes, with the temperature underneath |
 | Liquid | Temperature over a liquid level, with liquid temperature and pump speed |
 | Clock | Time and date, with CPU and liquid temperature |
 | Last minute | A graph of the last 60 seconds, with the low and high |
@@ -39,13 +53,15 @@ These pictures are rendered from the same QML that draws on the cooler, using th
 | Cores | Load on every core, and the overall load |
 | Warp, Tunnel, Reactor, Hive, Matrix, Neon, RGB ring | Animated faces around the temperature, most with GPU and liquid or load underneath |
 
-<p align="center"><img src="docs/images/app-screen.png" alt="The Screen page: the face on the cooler now, the twelve faces to choose from and the screen options" width="100%"></p>
+<p align="center"><img src="docs/images/app-screen.png" alt="The Screen page: the face on the cooler now, the bold, your own and classic faces to choose from, and the screen options" width="100%"></p>
 
 Options on the Screen page:
 
 - Brightness, and rotation in quarter turns (0°, 90°, 180°, 270°) to suit how the cooler is mounted
 - Which temperature leads: CPU, GPU or both
-- Use the colours of your Wild OS theme, so the faces change when the theme does
+- Ring colour for the bold faces: six ready-made blends, the Wild OS theme colour, or any two colours, turning amber to red from 80° unless you switch that off
+- Your own picture or GIF (GIF, PNG, JPG or WebP up to 32 MB), filling the screen or shown whole, dimmed or not, with one temperature, both or none on top. Animated pictures loop
+- Use the colours of your Wild OS theme on the classic faces
 - Show or hide the small Wild OS mark
 - Dim the screen after ten minutes idle, to protect the panel
 
@@ -105,7 +121,7 @@ What works and what does not:
 
 | | |
 | --- | --- |
-| Screen faces | Yes, all thirteen, with live readings |
+| Screen faces | Yes, all of them and your own pictures, with live readings |
 | Pump and fan speeds | Yes, modes and your own curve |
 | Lighting | Not yet. The page is there but doesn't change any lights yet. |
 | Temperature readings | Yes: liquid, pump and fan speeds |

@@ -1,6 +1,8 @@
 wildos-cooler (0.1.14) trixie; urgency=medium
 
   * The loading screen no longer repeats a privacy promise.
+  * Its description in the Store no longer ends with a privacy promise; the
+    Store's Tracking list covers that.
 
  -- Wild OS Developers <dev@wildos.io>  Tue, 01 Dec 2026 13:28:07 +0000
 
